@@ -1,0 +1,179 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(rgba(0, 80, 0, 0.6), rgba(0, 80, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+      color: #ffffff;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #9cff9c;
+    }
+    #cerrarSesion{
+      margin-right: 50px;
+    }
+
+    .contenido {
+      margin-top: 120px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 1.2em;
+      color: #f0f0f0;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      background-color: #00a86b;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #32cd32;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #e0e0e0;
+      font-size: 0.9em;
+      padding-bottom: 20px;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-contenido {
+      background: white;
+      color: black;
+      padding: 30px;
+      border-radius: 15px;
+      width: 300px;
+      text-align: center;
+    }
+
+    .modal-contenido input, .modal-contenido select {
+      width: 90%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    /* Catálogo */
+    .catalogo {
+      margin-top: 50px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding-bottom: 50px;
+      margin-top: 70px;
+    }
+
+    .tarjeta {
+      background: rgba(255, 255, 255, 0.9);
+      color: black;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      margin-top: 30px;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.08);
+    }
+    .tarjeta img {
+      width: 100%;
+      border-radius: 10px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .estado {
+      font-weight: bold;
+      margin-top: 5px;
+    }
+
+    .donacion {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .donacion input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 200px;
+      margin-right: 10px;
+    }

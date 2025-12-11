@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestión de Adopciones</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <h1>Gestión de Adopciones</h1>
+
+  <!-- FORMULARIO -->
+  <form id="formAdopcion">
+    <input type="hidden" id="id_adopcion">
+
+    <label>Adoptante</label>
+    <select id="id_usuario"></select>
+
+    <label>Animal</label>
+    <select id="id_animal"></select>
+
+    <label>Fecha de adopción</label>
+    <input type="date" id="fecha_adopcion">
+
+    <label>Observaciones</label>
+    <textarea id="observaciones"></textarea>
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <hr>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Animal</th>
+        <th>Fecha</th>
+        <th>Observaciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaAdopciones"></tbody>
+  </table>
+
+  <script src="../js/adopciones.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Refugios - Panel Admin</title>
+    <link rel="stylesheet" href="../css/refugios.css">
+</head>
+<body>
+
+<header id="main-header">
+    <h1>Refugios</h1>
+    <a class="btn" href="refugio-form.html">+ Nuevo Refugio</a>
+    
+    <a class="btn" href="especies.html">+ Especies</a>
+    
+    <a class="btn" href="razas.html">+ Razas</a>
+    <a class="btn" href="estados.html">+ estados</a>
+    
+    <a class="btn" href="vacunas.html">+ vacunas</a>
+    
+</header>
+<button class="btn btn-back" onclick="window.history.back()">Volver</button>
+
+
+
+    <section>
+        <table id="tablaRefugios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th> 
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Usuario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+   
+
+    <script type="module" src="../js/refugios-list.js"></script>
+    <script type="module" src="../js/logout.js"></script>
+</body>
+</html>

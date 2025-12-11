@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Historial Médico</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <h1>Historial Médico</h1>
+
+  <form id="formHistorial">
+    <input type="hidden" id="id_historial">
+
+    <label>Animal</label>
+    <select id="id_animal"></select>
+
+    <label>Fecha</label>
+    <input type="date" id="fecha">
+
+    <label>Descripción</label>
+    <textarea id="descripcion"></textarea>
+
+    <label>Veterinario (opcional)</label>
+    <input type="text" id="veterinario">
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  <hr>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Animal</th>
+        <th>Fecha</th>
+        <th>Descripción</th>
+        <th>Veterinario</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaHistorial"></tbody>
+  </table>
+
+  <script src="../js/historial_medico.js"></script>
+</body>
+</html>

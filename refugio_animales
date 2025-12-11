@@ -1,0 +1,142 @@
+-- CREACIÓN DE BASE DE DATOS
+-- ============================================
+CREATE DATABASE IF NOT EXISTS refugio_animales;
+USE refugio_animales;
+
+-- ============================================
+-- TABLA 1: ROLES (admin, adoptante, refugio)
+-- ============================================
+CREATE TABLE roles (
+    id_rol INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) UNIQUE NOT NULL
+);
+
+INSERT INTO roles (nombre) VALUES ('admin'), ('adoptante'), ('refugio');
+
+-- ============================================
+-- TABLA 2: USUARIOS (reemplaza a adoptantes)
+-- ============================================
+CREATE TABLE usuarios (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    apellido VARCHAR(50),
+    correo VARCHAR(100) UNIQUE NOT NULL,
+    telefono VARCHAR(20),
+    documento VARCHAR(20) UNIQUE,
+    direccion VARCHAR(200),
+    contraseña VARCHAR(255) NOT NULL,
+    activo BOOLEAN DEFAULT TRUE
+);
+
+-- ============================================
+-- TABLA 3: USUARIOS_ROLES (N : N)
+-- ============================================
+CREATE TABLE usuarios_roles (
+    id_usuario INT NOT NULL,
+    id_rol INT NOT NULL,
+    PRIMARY KEY (id_usuario, id_rol),
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+    FOREIGN KEY (id_rol) REFERENCES roles(id_rol)
+);
+
+-- ============================================
+-- TABLA 4: REFUGIOS
+-- ============================================
+CREATE TABLE refugios (
+    id_refugio INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    direccion VARCHAR(250) NOT NULL,
+    telefono VARCHAR(20),
+    correo VARCHAR(100),
+    id_usuario INT, -- usuario con rol 'refugio'
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
+);
+
+-- ============================================
+-- TABLA 5: ESPECIES
+-- ============================================
+CREATE TABLE especies (
+    id_especie INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) UNIQUE NOT NULL
+);
+
+-- ============================================
+-- TABLA 6: RAZAS
+-- ============================================
+CREATE TABLE razas (
+    id_raza INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    id_especie INT NOT NULL,
+    FOREIGN KEY (id_especie) REFERENCES especies(id_especie)
+);
+
+-- ============================================
+-- TABLA 7: ESTADOS DE ANIMALES
+-- ============================================
+CREATE TABLE estados_animales (
+    id_estado INT AUTO_INCREMENT PRIMARY KEY,
+    descripcion VARCHAR(100) NOT NULL
+);
+
+-- ============================================
+-- TABLA 8: ANIMALES
+-- ============================================
+CREATE TABLE animales (
+    id_animal INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50),
+    id_especie INT NOT NULL,
+    id_raza INT NOT NULL,
+    fecha_ingreso DATE NOT NULL,
+    id_refugio INT NOT NULL,
+    id_estado INT NOT NULL,
+    FOREIGN KEY (id_especie) REFERENCES especies(id_especie),
+    FOREIGN KEY (id_raza) REFERENCES razas(id_raza),
+    FOREIGN KEY (id_refugio) REFERENCES refugios(id_refugio),
+    FOREIGN KEY (id_estado) REFERENCES estados_animales(id_estado)
+);
+
+-- ============================================
+-- TABLA 9: VACUNAS
+-- ============================================
+CREATE TABLE vacunas (
+    id_vacuna INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    descripcion TEXT
+);
+
+-- ============================================
+-- TABLA 10: ANIMALES_VACUNAS (RELACIÓN N:N)
+-- ============================================
+CREATE TABLE animales_vacunas (
+    id_animal INT NOT NULL,
+    id_vacuna INT NOT NULL,
+    fecha_aplicacion DATE NOT NULL,
+    PRIMARY KEY (id_animal, id_vacuna),
+    FOREIGN KEY (id_animal) REFERENCES animales(id_animal),
+    FOREIGN KEY (id_vacuna) REFERENCES vacunas(id_vacuna)
+);
+
+-- ============================================
+-- TABLA 11: ADOPCIONES (ahora usa usuarios)
+-- ============================================
+CREATE TABLE adopciones (
+    id_adopcion INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,       
+    id_animal INT NOT NULL,
+    fecha_adopcion DATE NOT NULL,
+    observaciones TEXT,
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario),
+    FOREIGN KEY (id_animal) REFERENCES animales(id_animal)
+);
+
+-- ============================================
+-- TABLA 12: HISTORIAL MÉDICO
+-- ============================================
+CREATE TABLE historial_medico (
+    id_historial INT AUTO_INCREMENT PRIMARY KEY,
+    id_animal INT NOT NULL,
+    fecha DATE NOT NULL,
+    descripcion TEXT NOT NULL,
+    veterinario VARCHAR(100),
+    FOREIGN KEY (id_animal) REFERENCES animales(id_animal)
+); 

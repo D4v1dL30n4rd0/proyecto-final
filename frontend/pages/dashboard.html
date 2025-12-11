@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Maison des Animoux</title>
+  <link rel="stylesheet" href="../css/inicio.css">
+</head>
+<body>
+  <header>
+    <h1>Maison des Animoux</h1>
+    <nav>
+      <a href="dashboard.html">Inicio</a>
+      <a href="adoptar.html">Adoptar</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Dashboard</h1>
+    <div id="info"></div>
+    <button id="logout">Cerrar sesión</button> 
+  </main>
+
+  <footer>
+    © 2025 Maison des Animoux | Refugio de animales con amor 💚
+  </footer>
+
+  <script src="/js/auth.js"></script>
+  <script>
+  const token = localStorage.getItem('token');
+
+  if (!token) {
+    window.location.href = '/login.html';
+  } else {
+    const payload = JSON.parse(atob(token.split('.')[1] || '{}'));
+    document.getElementById('info').innerText =
+      `Bienvenido ${payload.nombre || payload.sub}. Roles: ${(payload.roles || []).join(', ')}`;
+  }
+
+  // Botón de logout (este sí existe)
+  document.getElementById('logout').addEventListener('click', () => {
+    localStorage.removeItem('token');
+    window.location.href = '/login.html';
+  });
+
+  // ❗ELIMINADO porque NO existe ese elemento y causaba error:
+  // document.getElementById('enlaceCerrarSesion')...
+  </script>
+</body>
+</html>
+<!-- const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = '/login.html';
+    } else {
+      const payload = JSON.parse(atob(token.split('.')[1] || '{}'));
+      document.getElementById('info').innerText = `Bienvenido ${payload.nombre || payload.sub}. Roles: ${(payload.roles || []).join(', ')}`;
+    }
+
+    // Se mantiene la lógica del botón #logout para cerrar la sesión
+    document.getElementById('logout').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = '/login.html';
+    });
+
+    // Opcional: Si quieres que el enlace de navegación "Cerrar Sesión" también funcione, 
+    // puedes añadirle la misma lógica (aunque es redundante con el botón en main)
+    document.getElementById('enlaceCerrarSesion').addEventListener('click', (e) => {
+        e.preventDefault(); // Evita la navegación por defecto
+        localStorage.removeItem('token');
+        window.location.href = '/login.html';
+    });-->

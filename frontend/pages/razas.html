@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Razas - Admin</title>
+    <link rel="stylesheet" href="../css/refugios.css">
+</head>
+<body>
+
+    <header>
+        <h1>Razas</h1>
+        <a href="raza-form.html" class="btn">+ Nueva Raza</a>
+    </header>
+    <button class="btn btn-back" onclick="window.history.back()">Volver</button>
+
+    <table id="tablaRazas">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script type="module" src="../js/razas-list.js"></script>
+    <script type="module" src="../js/logout.js"></script>
+
+</body>
+</html>

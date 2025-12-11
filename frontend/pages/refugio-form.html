@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Refugio - Admin</title>
+    <link rel="stylesheet" href="../css/refugios.css">
+</head>
+<body>
+
+    <header>
+        <h1 id="titulo">Nuevo Refugio</h1>
+    </header>
+
+    <form id="formRefugio">
+        <input type="text" id="nombre" placeholder="Nombre" required>
+        <input type="text" id="direccion" placeholder="Dirección" required>
+        <input type="text" id="telefono" placeholder="Teléfono">
+        <input type="email" id="correo" placeholder="Correo electrónico">
+        <input type="number" id="id_usuario" placeholder="ID usuario dueño (opcional)">
+
+        <button class="btn" type="submit">Guardar</button>
+        <a class="btn-secondary" href="refugios.html">Volver</a>
+    </form>
+
+    <script type="module" src="../js/refugios-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* --- ESTILOS GENERALES --- */
+body {
+  background: linear-gradient(rgba(0, 80, 0, 0.7), rgba(0, 80, 0, 0.7)),
+    url('https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1500&q=80')
+    no-repeat center center/cover;
+
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: white;
+}
+
+/* --- HEADER --- */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 25px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8em;
+  font-weight: bold;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 600;
+  color: white;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #b8ffb8;
+}
+
+/* --- HERO --- */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-content {
+  background: rgba(255, 255, 255, 0.22);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  max-width: 700px;
+}
+
+.hero h2 {
+  font-size: 2.4em;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.2em;
+  margin-bottom: 25px;
+}
+
+.btn-hero {
+  background: #00c57a;
+  padding: 15px 35px;
+  border-radius: 30px;
+  color: white;
+  text-decoration: none;
+  font-size: 1.1em;
+  transition: 0.3s;
+}
+
+.btn-hero:hover {
+  background: #34dd8e;
+}
+
+/* --- SECCIONES GENERALES --- */
+.section {
+  padding: 120px 20px 80px;
+  text-align: center;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.section h2 {
+  font-size: 2.2em;
+  margin-bottom: 25px;
+}
+
+/* --- CARDS --- */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.card {
+  width: 300px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 15px;
+  backdrop-filter: blur(4px);
+  font-size: 1.1em;
+}
+
+/* --- BENEFICIOS --- */
+.benefits ul {
+  list-style: none;
+  padding: 0;
+  font-size: 1.2em;
+}
+
+.benefits li {
+  margin: 12px 0;
+}
+
+/* --- FORMULARIO CONTACTO --- */
+.form {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.form input {
+  width: 280px;
+  padding: 15px;
+  border-radius: 25px;
+  border: none;
+  font-size: 1em;
+}
+
+.form button {
+  background: #00a86b;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  color: white;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.form button:hover {
+  background: #32cd32;
+}
+
+/* --- FOOTER --- */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+  font-size: 0.9em;
+  color: #e0e0e0;
+}

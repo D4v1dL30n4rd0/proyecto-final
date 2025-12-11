@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+    body {
+      background: linear-gradient(rgba(0, 80, 0, 0.6), rgba(0, 80, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+      min-height: 100vh;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.8em;
+      color: #ffffff;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #9cff9c;
+    }
+
+    .contenido {
+      margin-top: 130px;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin: 8px;
+      width: 90%;
+      max-width: 300px;
+    }
+
+    .btn {
+      background-color: #00a86b;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background-color: #32cd32;
+    }
+
+    .catalogo {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .tarjeta {
+      background: rgba(255, 255, 255, 0.9);
+      color: black;
+      border-radius: 15px;
+      padding: 15px;
+      width: 220px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      border-radius: 10px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #e0e0e0;
+      font-size: 0.9em;
+      padding-bottom: 20px;
+    }
+
+    /* --- NOTIFICACIÓN FLOTANTE (TOAST) --- */
+#notification-container {
+    position: fixed;
+    top: 75px; /* Ajusta la posición para que esté debajo del header fijo */
+    right: 20px;
+    z-index: 1000;
+    pointer-events: none; /* Permite hacer clic a través del contenedor si está vacío */
+}
+
+.toast-notification {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    pointer-events: auto; /* Permite interacción en la notificación visible */
+    font-weight: 600;
+    max-width: 300px;
+    text-align: left;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.toast-notification.success {
+    border-left: 5px solid #00a86b; /* Borde verde para éxito */
+}
+
+.toast-notification.error {
+    border-left: 5px solid #d9534f; /* Borde rojo para error/confirmación */
+}

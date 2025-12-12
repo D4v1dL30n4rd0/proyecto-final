@@ -43,30 +43,6 @@
     localStorage.removeItem('token');
     window.location.href = '/login.html';
   });
-
-  // ❗ELIMINADO porque NO existe ese elemento y causaba error:
-  // document.getElementById('enlaceCerrarSesion')...
   </script>
 </body>
 </html>
-<!-- const token = localStorage.getItem('token');
-    if (!token) {
-      window.location.href = '/login.html';
-    } else {
-      const payload = JSON.parse(atob(token.split('.')[1] || '{}'));
-      document.getElementById('info').innerText = `Bienvenido ${payload.nombre || payload.sub}. Roles: ${(payload.roles || []).join(', ')}`;
-    }
-
-    // Se mantiene la lógica del botón #logout para cerrar la sesión
-    document.getElementById('logout').addEventListener('click', () => {
-      localStorage.removeItem('token');
-      window.location.href = '/login.html';
-    });
-
-    // Opcional: Si quieres que el enlace de navegación "Cerrar Sesión" también funcione, 
-    // puedes añadirle la misma lógica (aunque es redundante con el botón en main)
-    document.getElementById('enlaceCerrarSesion').addEventListener('click', (e) => {
-        e.preventDefault(); // Evita la navegación por defecto
-        localStorage.removeItem('token');
-        window.location.href = '/login.html';
-    });-->

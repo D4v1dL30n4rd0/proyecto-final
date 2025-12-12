@@ -38,7 +38,7 @@
       `Bienvenido ${payload.nombre || payload.sub}. Roles: ${(payload.roles || []).join(', ')}`;
   }
 
-  // Botón de logout (este sí existe)
+  // Botón de logout
   document.getElementById('logout').addEventListener('click', () => {
     localStorage.removeItem('token');
     window.location.href = '/login.html';
